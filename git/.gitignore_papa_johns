@@ -1,0 +1,34 @@
+# Ignore file for repositories under ~/projects/ambush/papa-johns, selected by
+# the includeIf block in .gitconfig. Git reads a single core.excludesFile per
+# repository, so the entries of .gitignore_global are repeated here: keep the
+# first part in sync with that file.
+
+.DS_Store
+
+# IntelliJ
+.idea/
+*.iml
+
+# VS Code
+.elixir_ls/
+.vscode/
+
+# cocoapods
+Pods/
+
+# Xcode
+*.xcworkspace/xcuserdata
+*.xip
+
+# asdf
+.tool-versions
+
+# AI
+.claude
+GEMINI.md
+CLAUDE.md
+
+# Papa John's only
+AGENTS.md
+.docs/
+.worktree/

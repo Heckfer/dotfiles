@@ -32,7 +32,35 @@ A test that needs to reach internals is a design signal: extract that logic into
 
 Note: testing real behavior through the real public API with real production values is not test-only surface — that's just a good test. The thing to avoid is *production API that exists only to be poked by tests*.
 
+## Code style
+
+- **Self-explaining code**: names, small well-named helpers, and test names carry the meaning, so code is written without comments or doc blocks, in production code and tests alike. Reasoning goes in the conversation or the issue.
+- **Guard clauses** with early returns, instead of wrapping the body in an `if` or nesting conditions.
+- **`if` statements over ternaries.** A single trivial `cond ? a : b` value assignment is fine.
+- **Bind before passing**: assign the result of a call to a named local, then pass the variable, rather than passing a call as an argument to another call. This applies in tests too. Property access and member chains are not calls.
+
+## Dependencies
+
+- Write exact versions for direct dependencies, without `^`, `~`, or ranges. A fresh release has not been vetted and may carry an exploit.
+- Fix a vulnerable transitive dependency in the lockfile, or with an exact-version override when the lockfile alone is not enough.
+
+## Issues, branches, commits
+
+- **Every change is linked to an issue** in the project's tracker (GitHub issues or Linear). When none exists, create it, tell the user its ID, then start. The user can waive this for a trivial change by saying so in the conversation.
+- **Issue ID**: Linear's own key (`ENG-123`). GitHub issue 42 is written `GH-42`.
+- **Branch**: `<ID>/<kebab-summary>`, e.g. `GH-42/add-aria2`.
+- **Commit subject**: `[<ID>] Short imperative summary`, with the ID matching the branch prefix. One subject line is the default; add a body only when it is really needed, as a few plain bullets saying what changed. The reasons live in the issue.
+- **The issue is the single record.** Plans, notes, analyses, and findings are posted as comments on the issue rather than written to files in the repository.
+
+## Before committing
+
+- Run the repository's own quality checks for what you touched: lint, format, type check, and the relevant tests. A task is done when they pass; report a check you could not run as not run.
+- Let every git hook run (never `--no-verify`, and leave the hook setup as it is). When a hook fails on something that already existed in a file you touched, make the smallest fix in the same commit, then tell the user which extra file was included and why.
+
 ## Git
 - **Always merge branches with `--no-ff`** (preserve a merge commit; never fast-forward, never squash). This applies to all projects.
   - Local merges: `git merge --no-ff <branch>`.
   - GitHub PRs via `gh`: use `gh pr merge --merge` (a true merge commit) — NOT `--squash` or `--rebase`.
+- **Always rebase a branch onto its target before merging it** (`git rebase main`, then `git push --force-with-lease`
+  on your own feature branch). A branch that has fallen behind is caught up by rebasing, never by merging the
+  target into it. `main`/trunk is never rewritten. This applies to all projects.

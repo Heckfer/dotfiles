@@ -109,6 +109,8 @@ symlink_dotfiles() {
     ln -sf "$DOTFILES_DIR/vim/.vimrc" ~/.vimrc
     ln -sf "$DOTFILES_DIR/git/.gitconfig" ~/.gitconfig
     ln -sf "$DOTFILES_DIR/git/.gitignore_global" ~/.gitignore_global
+    ln -sf "$DOTFILES_DIR/git/.gitconfig_papa_johns" ~/.gitconfig_papa_johns
+    ln -sf "$DOTFILES_DIR/git/.gitignore_papa_johns" ~/.gitignore_papa_johns
     ln -sf "$DOTFILES_DIR/zsh/.zshrc" ~/.zshrc
     ln -sf "$DOTFILES_DIR/zsh/.zshenv" ~/.zshenv
     ln -sf "$DOTFILES_DIR/zsh/.zprofile" ~/.zprofile
