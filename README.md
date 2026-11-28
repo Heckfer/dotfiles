@@ -74,7 +74,7 @@ documentation is in the private repo's `README.md`.
 | Path | Contents |
 | --- | --- |
 | `zsh/` | `.zprofile` (login: Homebrew), `.zshenv` (all `PATH` exports), `.zshrc` (interactive: oh-my-zsh, plugins, ASDF) |
-| `git/` | `.gitconfig` and `.gitignore_global` |
+| `git/` | `.gitconfig` and `.gitignore_global`, plus `.gitconfig_papa_johns` and `.gitignore_papa_johns`, which apply only to repositories under `~/projects/ambush/papa-johns` |
 | `vim/` | `.vimrc` |
 | `sh/` | `.utility_functions` — small helpers sourced into every interactive shell |
 | `ai/` | `AGENTS.md`, the single source of truth for AI agent preferences |
