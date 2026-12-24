@@ -28,7 +28,9 @@ Pods/
 GEMINI.md
 CLAUDE.md
 
+# Git worktrees, kept inside the repo
+.worktree/
+
 # Papa John's only
 AGENTS.md
 .docs/
-.worktree/

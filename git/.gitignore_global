@@ -22,3 +22,6 @@ Pods/
 .claude
 GEMINI.md
 CLAUDE.md
+
+# Git worktrees, kept inside the repo
+.worktree/
