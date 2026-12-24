@@ -126,8 +126,7 @@ symlink_dotfiles() {
     ln -sf ~/projects/heckfer/private-dotfiles/bkp ~/.local/bin/bkp
 
     ln -sf "$DOTFILES_DIR/ai/AGENTS.md" ~/AGENTS.md
-    mkdir -p ~/.claude ~/.gemini
-    ln -sf ~/AGENTS.md ~/.claude/CLAUDE.md
+    mkdir -p ~/.gemini
     ln -sf ~/AGENTS.md ~/.gemini/GEMINI.md
 
     mkdir -p ~/.config/opencode
