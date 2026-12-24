@@ -49,6 +49,7 @@ Note: testing real behavior through the real public API with real production val
 - **Every change is linked to an issue** in the project's tracker (GitHub issues or Linear). When none exists, create it, tell the user its ID, then start. The user can waive this for a trivial change by saying so in the conversation.
 - **Issue ID**: Linear's own key (`ENG-123`). GitHub issue 42 is written `GH-42`.
 - **Branch**: `<ID>/<kebab-summary>`, e.g. `GH-42/add-aria2`.
+- **Worktree**: do every change in its own git worktree, never by switching branches in the main checkout, so several agents can work on the same repo at once. Create it as a sibling of the repo, `git worktree add -b <branch> ../<repo>-worktrees/<branch>`, and remove it with `git worktree remove` once the branch is merged, before deleting the branch.
 - **Commit subject**: `[<ID>] Short imperative summary`, with the ID matching the branch prefix. One subject line is the default; add a body only when it is really needed, as a few plain bullets saying what changed. The reasons live in the issue.
 - **The issue is the single record.** Plans, notes, analyses, and findings are posted as comments on the issue rather than written to files in the repository.
 
