@@ -77,7 +77,7 @@ documentation is in the private repo's `README.md`.
 | `git/` | `.gitconfig` and `.gitignore_global`, plus `.gitconfig_papa_johns` and `.gitignore_papa_johns`, which apply only to repositories under `~/projects/ambush/papa-johns` |
 | `vim/` | `.vimrc` |
 | `sh/` | `.utility_functions` — small helpers sourced into every interactive shell |
-| `ai/` | `AGENTS.md`, the single source of truth for AI agent preferences |
+| `ai/` | `AGENTS.md`, the single source of truth for AI agent preferences, and `opencode/opencode.jsonc`, the opencode config (model and permissions) |
 | `macos/` | `set-defaults.sh` and its notes — see `macos/README.md` |
 | `editors/` | VS Code extension list, Sublime package list, and `install-plugins.sh` which applies both |
 | `keyboard/` | Exported Keychron K12 Pro keymap. Data for the QMK/VIA configurator, not loaded by anything here |
@@ -135,6 +135,8 @@ profile is the default, setting it by hand if not.
 
 Every agent therefore reads identical content. Edit `ai/AGENTS.md` to change the
 preferences for all of them.
+
+`ai/opencode/opencode.jsonc` is symlinked to `~/.config/opencode/opencode.jsonc`.
 
 Note the distinction: `ai/AGENTS.md` is *global* preferences for any project,
 while the `CLAUDE.md` in this repo's root is guidance for working on **this**

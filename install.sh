@@ -86,8 +86,10 @@ install_dracula_terminal_theme() {
 
     local profile="$DRACULA_TERMINAL_DIR/Dracula.terminal"
 
-    if defaults read com.apple.Terminal "Window Settings" 2>/dev/null |
-        grep -q "\"$DRACULA_TERMINAL_PROFILE\""; then
+    local window_settings
+    window_settings="$(defaults read com.apple.Terminal "Window Settings" 2>/dev/null || true)"
+
+    if grep -q "\"$DRACULA_TERMINAL_PROFILE\"" <<<"$window_settings"; then
         echo "- profile already imported"
     else
         echo "- importing the profile into Terminal.app"
@@ -127,6 +129,9 @@ symlink_dotfiles() {
     mkdir -p ~/.claude ~/.gemini
     ln -sf ~/AGENTS.md ~/.claude/CLAUDE.md
     ln -sf ~/AGENTS.md ~/.gemini/GEMINI.md
+
+    mkdir -p ~/.config/opencode
+    ln -sf "$DOTFILES_DIR/ai/opencode/opencode.jsonc" ~/.config/opencode/opencode.jsonc
 
     chsh -s "$(which zsh)"
 }
