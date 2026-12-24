@@ -58,6 +58,8 @@ Note: testing real behavior through the real public API with real production val
 - Let every git hook run (never `--no-verify`, and leave the hook setup as it is). When a hook fails on something that already existed in a file you touched, make the smallest fix in the same commit, then tell the user which extra file was included and why.
 
 ## Git
+- **Every change goes through a pull request**, unless the project's own instructions or memory explicitly say
+  otherwise. When in doubt, ask the user before merging without one.
 - **Always merge branches with `--no-ff`** (preserve a merge commit; never fast-forward, never squash). This applies to all projects.
   - Local merges: `git merge --no-ff <branch>`.
   - GitHub PRs via `gh`: use `gh pr merge --merge` (a true merge commit) — NOT `--squash` or `--rebase`.
