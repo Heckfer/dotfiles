@@ -17,3 +17,6 @@ macos-defaults/
 sublime-session/
 claude-context/
 *.tar.gz
+
+# Repo guidance for agents lives in private-dotfiles; install.sh links it here.
+/AGENTS.md

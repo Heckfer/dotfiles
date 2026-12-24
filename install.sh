@@ -124,6 +124,7 @@ symlink_dotfiles() {
     # function files .zshrc sources from there by absolute path.
     mkdir -p ~/.local/bin
     ln -sf ~/projects/heckfer/private-dotfiles/bkp ~/.local/bin/bkp
+    ln -sf ~/projects/heckfer/private-dotfiles/AGENTS.md "$DOTFILES_DIR/AGENTS.md"
 
     ln -sf "$DOTFILES_DIR/ai/AGENTS.md" ~/AGENTS.md
     mkdir -p ~/.gemini

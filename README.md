@@ -139,9 +139,9 @@ preferences for all of them.
 `ai/opencode/opencode.jsonc` is symlinked to `~/.config/opencode/opencode.jsonc`.
 
 Note the distinction: `ai/AGENTS.md` is *global* preferences for any project,
-while the `CLAUDE.md` in this repo's root is guidance for working on **this**
-repo. The latter is a symlink into `private-dotfiles` and is deliberately
-untracked here.
+while the `AGENTS.md` in this repo's root is guidance for working on **this**
+repo. The latter is a symlink into `private-dotfiles`, created by `install.sh`
+and ignored here.
 
 ## Day to day
 
