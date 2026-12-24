@@ -130,9 +130,9 @@ profile is the default, setting it by hand if not.
 `ai/AGENTS.md` is the source of truth, and the symlinks form a hub:
 
     ~/AGENTS.md            -> ai/AGENTS.md
-    ~/.claude/CLAUDE.md    -> ~/AGENTS.md
     ~/.gemini/GEMINI.md    -> ~/AGENTS.md
 
+Claude Code reads `~/AGENTS.md` directly, so it needs no link of its own.
 Every agent therefore reads identical content. Edit `ai/AGENTS.md` to change the
 preferences for all of them.
 
